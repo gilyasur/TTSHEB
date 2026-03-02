@@ -1,0 +1,45 @@
+/אש_ודם_Audio
+/Blood_Audio
+/pronunciation_map.example.json
+.אש_ודם.epub
+.Blood.epub
+__pycache__/
+chapters_report.md
+instructions.md
+
+# Logs and outputs
+*.log
+*.tmp
+*.bak
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# VSCode and editor folders
+.vscode/
+.idea/
+
+# Python artifacts and virtualenvs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Backup or temp config
+config_ui.json
+config_ui.*.json
+
+# Test or generated file leftovers
+*.swp
+*.swo
+
+# EPUB and audio chapter outputs
+*.epub
+*.mp3
+*.timings.json
+*.txt
+!requirements.txt

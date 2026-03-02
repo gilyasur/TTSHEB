@@ -1,0 +1,10 @@
+{
+  "output_dir": "output_Audio",
+  "pronunciation_map_path": "pronunciation_map.json",
+  "epub_path": "",
+  "niqqud_automation": {
+    "preset": "nakdan-fast",
+    "url": "https://nakdan.dicta.org.il/",
+    "wait_sec": 1.5
+  }
+}

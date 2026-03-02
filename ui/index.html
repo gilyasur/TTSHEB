@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>עורך הגייה — קריוקי</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>עורך הגייה</h1>
+    <p id="mapPathHint" class="map-path-hint hidden"></p>
+    <div class="controls">
+      <label>פרק:</label>
+      <select id="chapterSelect" aria-label="בחירת פרק">
+        <option value="">— בחר פרק —</option>
+      </select>
+      <button type="button" id="btnPlayPause" aria-label="השמעה/השהה">▶ השמע</button>
+      <button type="button" id="btnRestart" aria-label="התחל מההתחלה">↺ מהתחלה</button>
+      <button type="button" id="btnShowMap" class="map-toggle-btn" aria-label="הצג מפת הגייה">📖 מפת הגייה</button>
+      <button type="button" id="btnNiqqudSelection" class="map-toggle-btn" aria-label="ניקוד על הבחירה" title="סמן משפט בטקסט ולחץ לניקוד אוטומטי" disabled>✨ ניקוד על הבחירה</button>
+    </div>
+  </header>
+
+  <div id="mapPanel" class="map-panel hidden">
+    <h3>מילים שנשמרו במפה</h3>
+    <p class="map-hint">לחיצה על מילה לעריכה • כפתור ✕ להסרה</p>
+    <div id="mapList" class="map-list"></div>
+    <div id="regenerateHint" class="regenerate-hint">
+      <p><strong>חשוב:</strong> שינויים במפה ייכנסו לתוקף באודיו רק אחרי יצירה מחדש.</p>
+      <p class="regenerate-cmd" id="regenerateCmd"></p>
+    </div>
+  </div>
+
+  <p id="saveMessage" class="save-message hidden" role="status"></p>
+
+  <div id="seekBarWrap" class="seek-bar-wrap hidden">
+    <button type="button" id="btnFloatPlayPause" class="seek-play-btn" aria-label="השמעה/השהה">▶</button>
+    <button type="button" id="btnSeekBack" class="seek-btn" aria-label="15 שניות אחורה" title="15 שניות אחורה">15 ⏩</button>
+    <span id="timeCurrent" class="time-label">0:00</span>
+    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="דילוג בזמן" />
+    <span id="timeTotal" class="time-label">0:00</span>
+    <button type="button" id="btnSeekFwd" class="seek-btn" aria-label="15 שניות קדימה" title="15 שניות קדימה">⏪ 15</button>
+  </div>
+
+  <main class="main">
+    <div class="karaoke-wrap">
+      <p id="noChapter" class="hint">בחר פרק מהרשימה למעלה.</p>
+      <div id="lyrics" class="lyrics" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+    <div class="modal-content">
+      <h2 id="modalTitle">תיקון הגייה</h2>
+      <p class="modal-word">המילה: <strong id="modalWord"></strong></p>
+      <div class="modal-chars">
+        <div id="modalChars" class="chars-grid" aria-label="אותיות המילה לבחירה"></div>
+        <p class="niqqud-label">בחר אות למעלה, ואז הוסף או החלף ניקוד:</p>
+        <div class="niqqud-row">
+          <div id="modalNiqqud" class="niqqud-palette" aria-label="סימני ניקוד"></div>
+          <button type="button" id="modalRemoveNiqqud" class="remove-niqqud-btn" aria-label="הסר ניקוד מהאות הנבחרת" title="הסר ניקוד">✕ הסר</button>
+        </div>
+        <div class="char-edit">
+          <label for="modalCharInput">אות נבחרת (לעריכה ידנית):</label>
+          <input type="text" id="modalCharInput" dir="rtl" />
+        </div>
+      </div>
+      <label for="modalReplacement">הגייה מלאה (אפשר לערוך ידנית או להדביק):</label>
+      <div class="replacement-row">
+        <input type="text" id="modalReplacement" dir="rtl" />
+        <button type="button" id="modalPaste" class="paste-btn" aria-label="הדבק מילה מנוקדת" title="הדבק מילה מנוקדת מהלוח">📋 הדבק</button>
+        <button type="button" id="modalAutoNiqqud" class="auto-niqqud-btn" aria-label="ניקוד אוטומטי" title="ניקוד אוטומטי דרך נקדן">✨ ניקוד אוטומטי</button>
+      </div>
+      <p id="modalAutoNiqqudStatus" class="modal-niqqud-status hidden" role="status"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalSave">שמור</button>
+        <button type="button" id="modalRemove">הסר מהמפה</button>
+        <button type="button" id="modalCancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncFloat" class="sync-float" title="חיובי = ההדגשה מאחרת">
+    <label for="syncOffset">השהייה</label>
+    <input type="number" id="syncOffset" step="0.1" min="-1" max="2" />
+    <span>שניות</span>
+  </div>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

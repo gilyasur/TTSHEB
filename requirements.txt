@@ -1,0 +1,10 @@
+edge-tts
+ebooklib
+beautifulsoup4
+lxml
+flask
+flask-cors
+mutagen
+certifi
+# openai-whisper  # optional: for --align (karaoke sync)
+# playwright  # optional: for niqqud automation. Install: pip install playwright && playwright install chromium
